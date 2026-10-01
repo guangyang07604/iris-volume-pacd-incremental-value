@@ -1,0 +1,35 @@
+# --- Never commit: identifiable raw data (national ID numbers, names) ---
+Data/keep_eye.csv
+Data/keep_eye.xlsx
+
+# --- Patient-level de-identified data: add only after ethics approval for data sharing ---
+Data/deidentified/*.csv
+
+# --- Internal working material: kept locally, not part of the research compendium ---
+Review/
+Log/
+Ref/
+评审意见.pdf
+mdpi_bioengineering_submission/
+manuscript/archive/
+Code/python_replication/
+
+# --- Build artefacts ---
+manuscript/build/*
+!manuscript/build/main.pdf
+manuscript/supplementary/build/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# --- OS / editor / Python ---
+.DS_Store
+*.code-workspace
+__pycache__/
+*.pyc
+*.pkl

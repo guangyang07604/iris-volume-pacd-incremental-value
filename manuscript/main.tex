@@ -1,0 +1,381 @@
+\documentclass[bioengineering,article,submit,moreauthors]{Definitions/mdpi}
+
+% ---------------------------------------------------------------------------
+% Line numbers: the `submit' option above makes Definitions/mdpi.cls (line 1266)
+% call \linenumbers after the title block. For a reading copy WITHOUT line
+% numbers, either uncomment the next line, or leave this file untouched and run
+%   latexmk -pdf -outdir=build -jobname=main_reading_copy -usepretex='\def\readingcopy{}' main.tex
+% ---------------------------------------------------------------------------
+%\let\linenumbers\relax
+\ifdefined\readingcopy\let\linenumbers\relax\fi
+
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{}
+\daterevised{}
+\dateaccepted{}
+\datepublished{}
+
+%=================================================================
+% Title
+%=================================================================
+\Title{Limited Incremental Value of Iris Volume for Discriminating Primary Angle Closure Disease Beyond Standard Ocular Biometry: A Community-Based Cross-Sectional Study}
+
+%=================================================================
+% Authors
+%=================================================================
+\Author{Mufeng Chen $^{1,\dagger}$, Yi Wang $^{2,\dagger}$, Shuning Li $^{2,*}$ and Quansheng Ren $^{3,*}$}
+
+\AuthorNames{Mufeng Chen, Yi Wang, Shuning Li and Quansheng Ren}
+
+\address{%
+$^{1}$ \quad Department of Engineering Science, University of Oxford, Oxford OX1 3PJ, UK; mufeng.chen@lmh.ox.ac.uk\\
+$^{2}$ \quad Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University, Beijing \highlighting{[postcode]}, China; \highlighting{[Y.W. email]}; \highlighting{[S.L. email]}\\
+$^{3}$ \quad School of Electronics, Peking University, Beijing 100871, China; qsren@pku.edu.cn}
+
+\corres{Correspondence: \highlighting{[S.L. email]} (S.L.); qsren@pku.edu.cn (Q.R.)}
+
+\firstnote{These authors contributed equally to this work.}
+
+%=================================================================
+% Abstract and keywords
+%=================================================================
+\abstract{Iris volume (IV) measured by swept-source anterior segment OCT has been linked to primary angle closure disease (PACD), but whether it adds information beyond standard ocular biometry is unknown. In a community-based cross-sectional study of 784 adults (one eye each: 565 open-angle, 198 primary angle closure suspect, 21 primary angle closure or glaucoma), a pre-specified logistic model of sex, age, anterior chamber depth, lens thickness, axial length and pupil diameter was compared with the same model plus IV. IV was independently associated with PACD (odds ratio 1.30 per SD, 95\% CI 1.02--1.65; likelihood-ratio $p = 0.033$), yet the area under the ROC curve rose only from 0.890 to 0.893 (bootstrap 95\% CI for the change $-0.0001$ to 0.0091; cross-validated 0.885 versus 0.887). Calibration was unchanged, and the cross-validated net benefit gained from IV was below 0.005 across threshold probabilities of 5--40\%. Results were consistent across sensitivity analyses and alternative baselines. Post hoc, the IV effect depended on anterior chamber depth (interaction $p = 0.003$), being confined to eyes of intermediate depth, but the cross-validated discrimination gain remained small (0.004). IV offers limited incremental value for identifying PACD beyond standard biometry; a depth-dependent role warrants external validation.}
+
+\keyword{primary angle closure disease; iris volume; anterior segment optical coherence tomography; ocular biometry; incremental value; diagnostic prediction model; decision curve analysis}
+
+%=================================================================
+\begin{document}
+
+\section{Introduction}
+
+Primary angle closure disease (PACD) comprises a spectrum defined by the International Society of Geographical and Epidemiological Ophthalmology (ISGEO): primary angle closure suspect (PACS), in which the anterior chamber angle is appositionally closed but the eye is otherwise normal; primary angle closure (PAC), in which closure is accompanied by peripheral anterior synechiae or raised intraocular pressure; and primary angle closure glaucoma (PACG), in which glaucomatous optic neuropathy has developed \cite{foster2002definition}. PACG accounts for a minority of glaucoma cases worldwide but for nearly half of bilateral glaucoma blindness \cite{quigley2006number}, and its burden is projected to grow as populations age \cite{tham2014global}. Its prevalence is highest in East Asian populations \cite{cheng2014prevalence,he2006prevalence,liang2011prevalence}, although it is more common in populations of European descent than was previously thought \cite{day2012prevalence}. Because visual loss from PACG is irreversible, identifying eyes with angle closure before damage occurs remains the cornerstone of management.
+
+The anatomical basis of angle closure is well established. Compared with open-angle eyes, eyes with angle closure have a shallower anterior chamber, a thicker lens with greater lens vault, and a shorter axial length \cite{lowe1970aetiology,alsbirk1975anterior,george2003ocular,lavanya2008determinants,xu2008anterior,nongpiur2011lens}. These parameters are obtained routinely with optical biometers, and anterior chamber depth alone detects gonioscopically narrow or occludable angles with areas under the receiver operating characteristic curve of 0.83--0.93 in population screening studies \cite{devereux2000anterior,lavanya2008screening}.
+
+The iris has attracted increasing attention as an additional determinant of angle closure \cite{soh2021iris,nongpiur2011mechanistic,quigley2009jackson}. Anterior segment optical coherence tomography (AS-OCT) studies have associated narrow angles and angle closure with greater iris thickness, curvature and cross-sectional area, independently of anterior chamber depth and pupil size \cite{wang2010quantitative,wang2011increased}, and have shown that the iris of eyes with angle closure loses less cross-sectional area or volume when the pupil dilates \cite{quigley2009iris,aptel2010optical,zhang2016dynamic}. Swept-source AS-OCT (SS-ASOCT) permits three-dimensional quantification of iris volume (IV). In the first swept-source study, static IV did not differ between angle-closure and open-angle eyes, yet a larger IV was an independent determinant of a narrower angle once anterior chamber volume and pupil diameter were taken into account \cite{mak2013imaging}. For a given anterior chamber size, a larger iris might therefore crowd the angle and predispose to appositional closure \cite{quigley2009jackson,nongpiur2011mechanistic}.
+
+Association, however, is not the same as incremental value \cite{pepe2004limitations,cook2007use}. A marker can be independently associated with disease in a multivariable model and still contribute little to discrimination once strong established predictors are accounted for \cite{pencina2008evaluating,steyerberg2010assessing}. Whether IV improves the identification of PACD beyond the biometric parameters that are already measured in routine practice has not been examined with the methods now recommended for the evaluation of new markers \cite{collins2024tripod,steyerberg2014towards}. We therefore tested the pre-specified hypothesis that IV improves the discrimination of PACD beyond sex, age, anterior chamber depth, lens thickness, axial length and pupil diameter, evaluating discrimination, calibration, reclassification and clinical utility with internal validation, and we examined the robustness of the conclusion to the functional form of the baseline model.
+
+\section{Materials and Methods}
+
+\subsection{Study Design and Participants}
+
+This was a cross-sectional analysis of a community-based eye study of middle-aged and older adults conducted in \highlighting{[district]}, Beijing, China, between \highlighting{[month year]} and \highlighting{[month year]} (\highlighting{[study name]}). The study adhered to the tenets of the Declaration of Helsinki and was approved by the \highlighting{[Ethics Committee of Beijing Tongren Hospital, Capital Medical University; protocol code; date]}; \highlighting{[written informed consent was obtained from all participants / consent statement to be confirmed]}. Reporting follows the STROBE recommendations for cross-sectional studies \cite{vonelm2007strobe} and the TRIPOD+AI statement for prediction-model studies \cite{collins2024tripod}; completed checklists are provided as Supplementary Materials.
+
+All participants underwent slit-lamp biomicroscopy, intraocular pressure (IOP) measurement, gonioscopy, fundus photography, optical biometry and SS-ASOCT. Eyes that were pseudophakic or had undergone intraocular surgery or laser peripheral iridotomy were not eligible as study eyes. To avoid inter-eye correlation, one eye per participant was analysed: the eye with the more advanced angle-closure diagnosis (PACG $>$ PAC $>$ PACS $>$ open angle), or the right eye when both eyes had the same grade. Before analysis, records with an ambiguous clinical diagnosis (recorded with a question mark), contradictory pseudophakia coding, a lens thickness below 3.0 mm in a nominally phakic eye, or an IOP recorded as 0 mmHg were excluded as data-quality failures; participants with missing values for any modelled variable were then excluded (complete-case analysis). The participant flow is shown in Figure~\ref{fig:flow}.
+
+\subsection{Gonioscopy and Angle-Closure Classification}
+
+Static and dynamic gonioscopy was performed by two experienced ophthalmologists using the Scheie grading system \cite{scheie1957width}, with disagreements resolved by consensus \highlighting{[goniolens, illumination and indentation procedure to be specified]}. Angle-closure status was classified according to ISGEO criteria \cite{foster2002definition}. PACS was defined as non-visibility of the pigmented trabecular meshwork for at least 180$^{\circ}$ \highlighting{[confirm criterion]} on static gonioscopy with normal IOP, no peripheral anterior synechiae and no glaucomatous optic neuropathy; PAC as angle closure with peripheral anterior synechiae and/or IOP above 21 mmHg \highlighting{[confirm]} without glaucomatous optic neuropathy; and PACG as PAC with glaucomatous optic neuropathy \highlighting{[and corresponding visual field loss]}. Eyes that did not meet the PACS criteria were classified as having no angle closure (``open angle'' hereafter) and formed the reference group. Because of small numbers, PAC and PACG were combined for the three-level severity analysis, and PACS, PAC and PACG were combined as PACD for the primary binary outcome.
+
+\subsection{Biometry and Anterior Segment Imaging}
+
+Axial length (AL), anterior chamber depth (ACD) and lens thickness (LT) were measured with an optical low-coherence reflectometry biometer (Lenstar LS 900, Haag-Streit, K\"oniz, Switzerland; \highlighting{[software version]}). ACD was recorded as \highlighting{[the distance from the corneal endothelium to the anterior lens surface (aqueous depth) / from the corneal epithelium; to be confirmed]}. SS-ASOCT was performed with the CASIA2 system (Tomey, Nagoya, Japan; \highlighting{[software version; scan protocol]}) under \highlighting{[standardised illumination]} with the participant fixating on the internal target. IV, anterior chamber volume (ACV), pupil diameter (PD) and the angle parameters angle opening distance, trabecular--iris space area and trabecular--iris angle at 750 $\mu$m from the scleral spur (AOD750, TISA750, TIA750; averaged over four quadrants \highlighting{[confirm]}) were exported from the built-in analysis software \highlighting{[with/without manual correction of segmentation]}. IOP was measured by \highlighting{[tonometer]}, central corneal thickness (CCT) by \highlighting{[device]} and refraction by \highlighting{[method]}. \highlighting{[Image quality control: criteria for excluding scans, e.g., poorly defined scleral spur or motion artefact, and the number of eyes excluded, to be specified.]}
+
+\subsection{Outcome, Predictors and Pre-Specified Models}
+
+The primary outcome was PACD (PACS, PAC or PACG) versus open angle. The baseline model (Model 1) was specified before analysis to contain the classical anatomical risk factors obtainable from routine optical biometry, together with sex and age: sex, age, ACD, LT, AL and PD. PD was included because iris volume and angle configuration vary with pupil size \cite{quigley2009iris,mak2013imaging}. Model 2 added IV. The clinical question addressed by this comparison is whether the additional imaging and segmentation required to obtain IV yield information beyond parameters that are already available. Continuous predictors were standardised to $z$-scores using the analysis-sample means and standard deviations (Table S1), so that odds ratios (ORs) are expressed per one standard deviation (SD); ORs per original unit are also reported for IV. IOP was deliberately not used as a predictor because it forms part of the definition of PAC and PACG.
+
+The sample size was determined by the parent study. With 219 events and seven candidate parameters in Model 2 (31 events per parameter), the sample exceeded the minimum of 309 participants required by the criteria of Riley et al. \cite{riley2020calculating} for an outcome prevalence of 28\% and the Cox--Snell $R^{2}$ observed for Model 2 (0.36), and comfortably exceeded conventional events-per-variable guidance.
+
+\subsection{Statistical Analysis}
+
+Baseline characteristics are summarised as mean $\pm$ SD or number (percentage) and compared between groups by standardised mean differences (SMD), with Welch's $t$-test or the chi-square test for reference. Models were fitted by maximum likelihood; convergence was checked for every fit, including all bootstrap and cross-validation refits, and all fits converged. The association of IV with PACD after adjustment was tested by the Wald test and the likelihood-ratio test (LRT) of Model 2 against Model 1; the Akaike information criterion (AIC) is also reported.
+
+Discrimination was quantified by the area under the receiver operating characteristic curve (AUC) with DeLong 95\% confidence intervals (CIs) for each model \cite{delong1988comparing}. Because both models were fitted and evaluated on the same data, the paired DeLong test, whose null distribution is not normal for nested models estimated on the same sample \cite{demler2012misuse}, is reported only as a secondary statistic. Inference on the change in AUC ($\Delta$AUC = Model 2 minus Model 1) relied instead on (i) a percentile bootstrap CI obtained by refitting both models in each of 1000 resamples; (ii) Harrell's optimism correction \cite{harrell1996multivariable,steyerberg2001internal}, in which the optimism of each model's AUC and of $\Delta$AUC was estimated as the mean difference between bootstrap-sample and original-sample performance over the same 1000 resamples; and (iii) repeated stratified 10-fold cross-validation (20 repetitions), pooling out-of-fold predictions within each repetition. No minimal clinically important $\Delta$AUC was pre-specified; the confidence limits are interpreted descriptively, bearing in mind that even established risk factors typically change the AUC of an already strong model by only about 0.01 \cite{cook2007use,pencina2008evaluating}.
+
+Calibration was assessed by the bootstrap-validated calibration slope and calibration-in-the-large intercept (mean values across the 1000 bootstrap-fitted models evaluated on the original sample), by the optimism-corrected Brier score, and by calibration plots of cross-validated predictions (loess curve and deciles) \cite{vancalster2019calibration}. Continuous net reclassification improvement (NRI) and integrated discrimination improvement (IDI) were computed with percentile bootstrap CIs \cite{pencina2008evaluating,pencina2011extensions}; because these measures can indicate improvement in the absence of a true gain \cite{kerr2014net,hilden2014note,pepe2015net}, they are reported as descriptive supplements to the AUC-based analyses. Decision curve analysis \cite{vickers2006decision,vickers2016net,vickers2019simple} quantified net benefit, defined as (true positives $-$ false positives $\times$ $p_t/(1-p_t)$)/$n$ at threshold probability $p_t$, across thresholds of 1--50\% using cross-validated predictions (net benefit averaged over the 20 repetitions), against treat-all and treat-none strategies. We regarded thresholds of 5--40\% as plausible for the decision to refer a screened participant for confirmatory gonioscopy and consideration of laser peripheral iridotomy \highlighting{[clinical co-authors to confirm]}. Multicollinearity was screened by variance inflation factors (VIFs).
+
+A pre-specified sensitivity analysis repeated the comparison after excluding PAC/PACG eyes, so that the outcome was PACS versus open angle. Post hoc, we also (a) added CCT and spherical equivalent refraction to both models, (b) excluded eyes with AL above 26 mm, (c) replaced ACD and LT by ACV, and (d) added an AS-OCT angle parameter (AOD750, TISA750 or TIA750) to both models, to examine whether the conclusion depended on the covariate set or the choice of baseline. The three-level severity outcome (open angle $<$ PACS $<$ PAC/PACG) was modelled by proportional-odds ordinal logistic regression, with the proportional-odds assumption tested by an LRT against a multinomial model and by inspection of separate cumulative logits.
+
+Finally, the linearity and additivity assumptions of the pre-specified model were examined after the primary analysis. Each continuous predictor was modelled in turn by a natural cubic spline (4 degrees of freedom) and compared with the linear term by LRT; interactions of IV with each of the other covariates were tested by LRT in the linear model, the IV $\times$ ACD interaction was additionally tested in a model with ACD modelled by a spline, and IV effects were estimated within tertiles of ACD. Because these analyses were not pre-specified and no adjustment for multiple testing was made, they are presented as exploratory.
+
+\subsection{Software, Reproducibility and Use of AI Tools}
+
+Analyses were performed in Python 3.14 with statsmodels 0.14.6 and scikit-learn 1.8.0; Table 1, both logistic models, the bootstrap procedures, NRI/IDI, the sensitivity analysis excluding PAC/PACG and the ordinal regression were independently re-implemented in MATLAB R2025b (MathWorks, Natick, MA, USA) and all point estimates agreed. Generative artificial intelligence (Claude, Anthropic) was used to assist in drafting analysis code and manuscript text; all code was verified by the independent re-implementation, all numerical results were checked by the authors against the raw data, and the authors take full responsibility for the content. The complete analysis code and a de-identified analysis dataset are available as described in the Data Availability Statement.
+
+\section{Results}
+
+\subsection{Participants}
+
+Of 804 participants with one study eye each, 8 were excluded for data-quality reasons (ambiguous diagnosis, 3; contradictory pseudophakia coding, 3; implausible lens thickness, 1; IOP recorded as 0 mmHg, 1) and 12 for missing biometric or IV values, leaving 784 participants (730 right eyes, 54 left eyes) for analysis (Figure~\ref{fig:flow}). Participants were aged 31--85 years (median 66 years; 99.5\% aged 50 years or older); AL ranged from 20.2 to 29.3 mm, with four eyes above 26 mm. The angle was open in 565 participants; 198 had PACS, 14 PAC and 7 PACG, giving 219 participants (27.9\%) with PACD. Compared with open-angle participants, those with PACD had a markedly shallower ACD (SMD $-1.60$), a thicker lens (SMD 0.89), a shorter AL (SMD $-0.76$) and a smaller pupil (SMD $-0.49$); they were slightly older and less often male, and their IV was slightly smaller (SMD $-0.25$; Table~\ref{tab:baseline}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig1_flow.pdf}
+\caption{Participant flow. One study eye per participant was selected (the eye with the more advanced diagnosis, or the right eye when both eyes had the same grade) before the exclusions shown. \highlighting{[Counts before study-eye selection to be completed from the parent-study records.]}\label{fig:flow}}
+\end{figure}
+
+\begin{table}[H]
+\caption{Characteristics of the analysis sample by angle-closure status.\label{tab:baseline}}
+\centering
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Variable} & \textbf{Open angle (n = 565)} & \textbf{PACD (n = 219)} & \textbf{SMD} & \textbf{\emph{p}-Value} \\
+\midrule
+Age (years) & 65.58 $\pm$ 6.89 & 67.15 $\pm$ 6.29 & 0.24 & 0.002 \\
+Male sex, n (\%) & 183 (32.4) & 52 (23.7) & --- & 0.018 \\
+Iris volume (mm$^{3}$) & 35.31 $\pm$ 4.21 & 34.27 $\pm$ 4.19 & $-0.25$ & 0.002 \\
+Anterior chamber depth (mm) & 2.46 $\pm$ 0.29 & 2.03 $\pm$ 0.25 & $-1.60$ & $<0.001$ \\
+Lens thickness (mm) & 4.64 $\pm$ 0.31 & 4.91 $\pm$ 0.30 & 0.89 & $<0.001$ \\
+Axial length (mm) & 23.08 $\pm$ 0.85 & 22.48 $\pm$ 0.75 & $-0.76$ & $<0.001$ \\
+Pupil diameter (mm) & 5.14 $\pm$ 0.82 & 4.75 $\pm$ 0.79 & $-0.49$ & $<0.001$ \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}
+\begin{flushleft}
+\footnotesize Data are mean $\pm$ standard deviation or number (percentage). SMD = standardised mean difference (PACD minus open angle, in pooled SD units). \emph{p}-Values from Welch's $t$-test or the chi-square test. PACD = primary angle closure disease (primary angle closure suspect, primary angle closure or primary angle closure glaucoma).
+\end{flushleft}
+\end{table}
+
+\subsection{Association of Iris Volume with PACD}
+
+In Model 1, ACD was by far the strongest predictor (OR 0.16 per SD, 95\% CI 0.11--0.23), followed by PD, LT and AL; sex and age were not associated with PACD (Table~\ref{tab:logistic}). Adding IV yielded a positive independent association: OR 1.30 per SD (95\% CI 1.02--1.65; Wald $p = 0.034$; LRT $\chi^{2} = 4.56$, $p = 0.033$), equivalent to 1.06 per mm$^{3}$ (95\% CI 1.00--1.13). The AIC decreased from 599.8 to 597.2. The direction of the adjusted association was opposite to the unadjusted difference in Table~\ref{tab:baseline}, reflecting the smaller anterior segment of eyes with PACD: for a given ACD, AL and PD, a larger iris was associated with higher odds of angle closure. All VIFs were below 2.1 (ACD 2.00; IV 1.29), indicating no material collinearity.
+
+\begin{table}[H]
+\caption{Multivariable logistic regression models for PACD (odds ratios per one standard deviation of each continuous predictor).\label{tab:logistic}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\begin{tabular}{lcc}
+\toprule
+\multirow{2}{*}{\textbf{Predictor}} & \textbf{Model 1 (biometry)} & \textbf{Model 2 (biometry + IV)} \\
+ & \textbf{OR (95\% CI), \emph{p}} & \textbf{OR (95\% CI), \emph{p}} \\
+\midrule
+Sex (male vs.\ female) & 1.10 (0.67--1.80), 0.71 & 1.08 (0.65--1.77), 0.77 \\
+Age & 0.98 (0.78--1.24), 0.88 & 1.01 (0.80--1.28), 0.93 \\
+Anterior chamber depth & 0.16 (0.11--0.23), $<0.001$ & 0.15 (0.10--0.21), $<0.001$ \\
+Lens thickness & 1.36 (1.05--1.75), 0.018 & 1.30 (1.01--1.69), 0.042 \\
+Axial length & 0.77 (0.59--1.00), 0.049 & 0.69 (0.52--0.91), 0.009 \\
+Pupil diameter & 0.73 (0.59--0.92), 0.007 & 0.77 (0.61--0.98), 0.031 \\
+Iris volume & --- & 1.30 (1.02--1.65), 0.034 \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}
+\begin{flushleft}
+\footnotesize OR = odds ratio; CI = confidence interval; IV = iris volume. Standard deviations used for standardisation: age 6.76 years; anterior chamber depth 0.339 mm; lens thickness 0.327 mm; axial length 0.871 mm; pupil diameter 0.828 mm; iris volume 4.23 mm$^{3}$ (Table S1). Per original unit, the OR for iris volume in Model 2 was 1.06 per mm$^{3}$ (95\% CI 1.00--1.13) and that for anterior chamber depth 0.0034 per mm (95\% CI 0.0011--0.0105). Likelihood-ratio test for iris volume: $\chi^{2} = 4.56$, 1 df, $p = 0.033$.
+\end{flushleft}
+\end{adjustwidth}
+\end{table}
+
+\subsection{Incremental Discrimination and Internal Validation}
+
+The apparent AUC was 0.890 (95\% CI 0.866--0.915) for Model 1 and 0.893 (0.869--0.917) for Model 2 (Figure~\ref{fig:roc}), an apparent $\Delta$AUC of 0.0023. The bootstrap percentile 95\% CI for $\Delta$AUC was $-0.0001$ to 0.0091 (Figure S1); the optimism-corrected AUCs were 0.886 and 0.887 (corrected $\Delta$AUC 0.0014), and the cross-validated AUCs were 0.885 and 0.887 ($\Delta$AUC 0.0014, SD across repetitions 0.0004). The secondary DeLong test gave $z = 1.13$, $p = 0.26$ (Table~\ref{tab:incremental}). Thus, although the CI for $\Delta$AUC marginally included zero, its upper limit excluded increments of 0.01 or more. For reference, IV alone had an AUC of 0.573 and ACD alone 0.885.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig2_roc.pdf}
+\caption{Receiver operating characteristic curves for Model 1 (sex, age, anterior chamber depth, lens thickness, axial length, pupil diameter) and Model 2 (Model 1 plus iris volume). Areas under the curve are shown with DeLong 95\% confidence intervals.\label{fig:roc}}
+\end{figure}
+
+\begin{table}[H]
+\caption{Performance of the two models and incremental value of iris volume.\label{tab:incremental}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Measure} & \textbf{Model 1 (biometry)} & \textbf{Model 2 (biometry + IV)} \\
+\midrule
+Apparent AUC (95\% CI) & 0.890 (0.866--0.915) & 0.893 (0.869--0.917) \\
+Optimism-corrected AUC (bootstrap) & 0.886 & 0.887 \\
+Cross-validated AUC (20 $\times$ 10-fold) & 0.885 & 0.887 \\
+Validated calibration slope (95\% CI) & 0.97 (0.81--1.15) & 0.96 (0.80--1.15) \\
+Validated calibration intercept (95\% CI) & 0.00 ($-0.20$ to 0.20) & 0.01 ($-0.20$ to 0.21) \\
+Optimism-corrected Brier score (null model 0.201) & 0.120 & 0.119 \\
+\midrule
+\multicolumn{3}{l}{\textbf{Incremental value of IV (Model 2 vs.\ Model 1)}} \\
+Apparent $\Delta$AUC & \multicolumn{2}{c}{0.0023} \\
+Bootstrap percentile 95\% CI for $\Delta$AUC & \multicolumn{2}{c}{$-0.0001$ to 0.0091} \\
+Optimism-corrected $\Delta$AUC & \multicolumn{2}{c}{0.0014} \\
+Cross-validated $\Delta$AUC & \multicolumn{2}{c}{0.0014} \\
+Paired DeLong test (secondary) & \multicolumn{2}{c}{$z = 1.13$, $p = 0.26$; 95\% CI $-0.0017$ to 0.0062} \\
+Likelihood-ratio test for IV & \multicolumn{2}{c}{$\chi^{2} = 4.56$, $p = 0.033$} \\
+Continuous NRI (95\% CI) & \multicolumn{2}{c}{0.263 (0.033--0.465); events 0.078, non-events 0.186} \\
+IDI (95\% CI) & \multicolumn{2}{c}{0.0047 ($-0.0000$ to 0.0204)} \\
+Cross-validated net benefit gain, thresholds 5--40\% & \multicolumn{2}{c}{mean 0.0012; maximum 0.0043} \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}
+\begin{flushleft}
+\footnotesize AUC = area under the receiver operating characteristic curve; CI = confidence interval; IV = iris volume; NRI = net reclassification improvement; IDI = integrated discrimination improvement. Bootstrap quantities are based on 1000 resamples in which both models were refitted. The Brier score of a model predicting the prevalence for everyone is 0.201.
+\end{flushleft}
+\end{adjustwidth}
+\end{table}
+
+\subsection{Calibration}
+
+Both models were well calibrated after internal validation: the bootstrap-validated calibration slope was 0.97 (95\% CI 0.81--1.15) for Model 1 and 0.96 (0.80--1.15) for Model 2, calibration-in-the-large intercepts were close to zero, and the optimism-corrected Brier scores (0.120 and 0.119) were 40\% below that of a model predicting the prevalence for everyone (0.201). Calibration plots of cross-validated predictions followed the diagonal over the whole range of predicted risk (Figure~\ref{fig:calibration}); adding IV did not change calibration appreciably.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig3_calibration.pdf}
+\caption{Calibration of cross-validated predictions for (\textbf{a}) Model 1 and (\textbf{b}) Model 2. Solid curves are loess smoothers of the observed proportion with PACD against predicted probability; circles are deciles of predicted risk; the dashed line denotes perfect calibration; the shaded histograms show the distribution of predicted probabilities. Validated calibration slopes, intercepts and Brier scores are from bootstrap internal validation.\label{fig:calibration}}
+\end{figure}
+
+\subsection{Reclassification Metrics}
+
+The continuous NRI was 0.263 (95\% CI 0.033--0.465), but it arose mainly from small downward shifts in the predicted probabilities of open-angle participants (non-event component 0.186) rather than upward shifts among those with PACD (event component 0.078). The IDI was 0.0047 (95\% CI $-0.0000$ to 0.0204), that is, the mean difference in predicted probability between PACD and open-angle participants increased by less than half a percentage point (Table~\ref{tab:incremental}).
+
+\subsection{Decision Curve Analysis}
+
+Across threshold probabilities of 2--50\%, both models offered greater cross-validated net benefit than treating all or no participants; at a threshold of 1\% the treat-all strategy was marginally better than either model, as expected when almost everyone would be referred (Figure~\ref{fig:dca}). The two model curves were nearly superimposed. Within the plausible referral range of 5--40\%, the mean net benefit gained by adding IV was 0.0012 and the maximum 0.0043; the largest gain over the entire range was 0.0070 at a threshold of 45\%, and at some thresholds Model 2 was marginally worse than Model 1 (minimum $-0.0009$). A gain of 0.004 corresponds to four additional true positives per 1000 participants at no increase in false positives.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/fig4_dca.pdf}
+\caption{Decision curves based on cross-validated predictions for Model 1 and Model 2, compared with treating all or no participants. The shaded band marks threshold probabilities of 5--40\%, regarded as plausible for referral for confirmatory gonioscopy.\label{fig:dca}}
+\end{figure}
+
+\subsection{Sensitivity Analyses and Alternative Baseline Models}
+
+The conclusion was unchanged in all sensitivity analyses (Table~\ref{tab:sensitivity}). Restricting the outcome to PACS versus open angle, excluding highly myopic eyes, or adjusting additionally for CCT and refraction left the adjusted IV association of similar size ($p$ = 0.023--0.034) and $\Delta$AUC at 0.002--0.003. When ACV replaced ACD and LT, IV was no longer associated with PACD (OR 1.17, 95\% CI 0.93--1.49). AOD750 alone discriminated PACD with an AUC of 0.902; when it was added to the biometric model, the AUC reached 0.915 and IV contributed no further information (OR 0.81, 95\% CI 0.61--1.08; $\Delta$AUC 0.0005). The same was true when TISA750 or TIA750 was added instead ($\Delta$AUC $-0.0002$ and 0.0009; IV OR 0.99 and 0.78, both $p > 0.09$).
+
+\begin{table}[H]
+\caption{Sensitivity analyses and alternative baseline models.\label{tab:sensitivity}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Analysis} & \textbf{n (PACD)} & \textbf{AUC without IV} & \textbf{AUC with IV} & \textbf{$\Delta$AUC} & \textbf{IV OR per SD (95\% CI), \emph{p}} \\
+\midrule
+Primary analysis & 784 (219) & 0.890 & 0.893 & 0.0023 & 1.30 (1.02--1.65), 0.034 \\
+Outcome PACS vs.\ open angle (PAC/PACG excluded) & 763 (198) & 0.889 & 0.892 & 0.0028 & 1.32 (1.03--1.70), 0.027 \\
+Excluding axial length $>$ 26 mm & 780 (219) & 0.890 & 0.892 & 0.0023 & 1.30 (1.02--1.65), 0.034 \\
+Adding CCT and spherical equivalent & 762 (207) & 0.893 & 0.897 & 0.0032 & 1.35 (1.04--1.74), 0.023 \\
+ACV in place of ACD and LT & 784 (219) & 0.887 & 0.888 & 0.0011 & 1.17 (0.93--1.49), 0.18 \\
+Adding AOD750 to the biometric model & 784 (219) & 0.915 & 0.915 & 0.0005 & 0.81 (0.61--1.08), 0.15 \\
+Adding TISA750 to the biometric model & 784 (219) & 0.917 & 0.917 & $-0.0002$ & 0.99 (0.75--1.29), 0.92 \\
+Adding TIA750 to the biometric model & 784 (219) & 0.915 & 0.916 & 0.0009 & 0.78 (0.58--1.04), 0.092 \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}
+\begin{flushleft}
+\footnotesize AUC = area under the receiver operating characteristic curve (apparent); IV = iris volume; OR = odds ratio; CI = confidence interval; CCT = central corneal thickness; ACV = anterior chamber volume; ACD = anterior chamber depth; LT = lens thickness; AOD750, TISA750 and TIA750 = angle opening distance, trabecular--iris space area and trabecular--iris angle at 750 $\mu$m. All models also contain sex and age; the biometric model contains ACD, LT, axial length and pupil diameter unless stated otherwise. The CCT/refraction analysis is restricted to participants with both measurements.
+\end{flushleft}
+\end{adjustwidth}
+\end{table}
+
+\subsection{Ordinal Severity Model}
+
+In the proportional-odds model for open angle $<$ PACS $<$ PAC/PACG, IV was not significantly associated with severity (OR 1.24 per SD, 95\% CI 0.98--1.55, $p = 0.069$), whereas ACD (OR 0.16), LT (1.29), AL (0.73) and PD (0.75) were (Table~\ref{tab:ordinal}). The proportional-odds assumption was not rejected ($\chi^{2} = 6.33$, 7 df, $p = 0.50$). In separate cumulative logits, the IV coefficient was positive for PACS or worse versus open angle (0.26, $p = 0.034$) but negative and imprecise for PAC/PACG versus the rest ($-0.19$, $p = 0.52$), and age was associated only with the transition to PAC/PACG (Table S2); with 21 eyes in the highest category these contrasts have low precision.
+
+\begin{table}[H]
+\caption{Proportional-odds ordinal regression for three-level angle-closure severity (open angle $<$ PACS $<$ PAC/PACG).\label{tab:ordinal}}
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Predictor (per 1 SD unless stated)} & \textbf{OR} & \textbf{95\% CI} & \textbf{\emph{p}-Value} \\
+\midrule
+Iris volume & 1.24 & 0.98--1.55 & 0.069 \\
+Anterior chamber depth & 0.16 & 0.11--0.23 & $<0.001$ \\
+Lens thickness & 1.29 & 1.02--1.64 & 0.036 \\
+Axial length & 0.73 & 0.56--0.95 & 0.020 \\
+Pupil diameter & 0.75 & 0.60--0.94 & 0.011 \\
+Age & 1.07 & 0.86--1.34 & 0.54 \\
+Sex (male vs.\ female) & 0.92 & 0.57--1.47 & 0.72 \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}
+\begin{flushleft}
+\footnotesize OR $>$ 1 denotes higher odds of a more severe category. Likelihood-ratio test of the proportional-odds assumption against a multinomial model: $\chi^{2} = 6.33$, 7 df, $p = 0.50$. PACS = primary angle closure suspect; PAC = primary angle closure; PACG = primary angle closure glaucoma.
+\end{flushleft}
+\end{table}
+
+\subsection{Model Specification Checks and Exploratory Interaction with Anterior Chamber Depth}
+
+The relation between ACD and the log-odds of PACD was non-linear (spline versus linear LRT $\chi^{2} = 23.6$, 2 df, $p < 0.001$; Figure S2), with the risk gradient steepest at ACD values of about 2.0--2.5 mm and flatter, and imprecisely estimated, below 1.8 mm and above 2.7 mm; no other predictor departed from linearity ($p \geq 0.34$), including IV ($p = 0.34$). Modelling ACD by a spline improved the baseline model (AUC 0.895; AIC 580.7) but did not change the incremental contribution of IV, which remained small (apparent $\Delta$AUC 0.0017; cross-validated 0.0012; Table~\ref{tab:specification}).
+
+Post hoc, of the six interactions of IV with the other covariates tested in the linear model, only that with ACD was significant (LRT $p = 0.005$; all others $p \geq 0.17$, including pupil diameter, $p = 0.79$), and it remained so with ACD modelled by a spline ($p = 0.003$). In the latter model the OR for IV was 1.71 per SD at the mean ACD (95\% CI 1.26--2.32) and increased with ACD, so that the predicted probability of PACD rose with IV in eyes of median or deep ACD but not in eyes with a shallow chamber (Figure~\ref{fig:interaction}a). Consistently, when Model 2 was refitted within ACD tertiles, IV was unrelated to PACD in the shallowest tertile (ACD 1.29--2.18 mm; 172 of 266 with PACD; OR 0.97, 95\% CI 0.70--1.35), strongly associated in the middle tertile (2.19--2.48 mm; 43 of 262; OR 1.96, 95\% CI 1.27--3.04, $p = 0.003$), and imprecisely estimated in the deepest tertile, in which only 4 of 256 participants had PACD (OR 3.17, 95\% CI 0.67--14.95; Figure~\ref{fig:interaction}b). The interaction model improved discrimination over the spline baseline by 0.0060 apparent AUC (bootstrap 95\% CI 0.0009--0.0150; DeLong $p = 0.028$) and by 0.0042 in cross-validation (0.891 versus 0.887).
+
+\begin{table}[H]
+\caption{Model specification checks: alternative functional forms for the baseline model and the exploratory iris volume $\times$ anterior chamber depth interaction.\label{tab:specification}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Model} & \textbf{Terms} & \textbf{df} & \textbf{AIC} & \textbf{Apparent AUC} & \textbf{CV AUC} & \textbf{IV OR per SD, \emph{p}} & \textbf{IV $\times$ ACD, LRT \emph{p}} \\
+\midrule
+M1 & Linear baseline (pre-specified) & 6 & 599.8 & 0.890 & 0.885 & --- & --- \\
+M2 & M1 + IV (pre-specified) & 7 & 597.2 & 0.893 & 0.887 & 1.30, 0.034 & --- \\
+M3 & M2 + IV $\times$ ACD & 8 & 591.5 & 0.895 & 0.888 & 1.57$^{\rm a}$, 0.001 & 0.005 \\
+B0 & Baseline with spline for ACD & 8 & 580.7 & 0.895 & 0.887 & --- & --- \\
+B1 & B0 + IV & 9 & 577.6 & 0.897 & 0.889 & 1.33, 0.025 & --- \\
+B2 & B1 + IV $\times$ ACD & 10 & 570.8 & 0.901 & 0.891 & 1.71$^{\rm a}$, $<0.001$ & 0.003 \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}
+\begin{flushleft}
+\footnotesize df = number of model parameters excluding the intercept; AIC = Akaike information criterion; AUC = area under the receiver operating characteristic curve; CV = cross-validated (20 $\times$ 10-fold); IV = iris volume; ACD = anterior chamber depth (natural cubic spline with 4 df in models B0--B2). $^{\rm a}$ OR at the mean ACD. Likelihood-ratio tests: M1 vs.\ B0, $p < 0.001$; B0 vs.\ B1, $p = 0.024$; B1 vs.\ B2, $p = 0.003$; M2 vs.\ M3, $p = 0.005$. Models M3 and B2 were specified after inspection of the primary results and are exploratory.
+\end{flushleft}
+\end{adjustwidth}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig5_interaction.pdf}
+\caption{Exploratory dependence of the iris-volume effect on anterior chamber depth (ACD). (\textbf{a}) Predicted probability of PACD as a function of iris volume at the 10th percentile, median and 90th percentile of ACD, from the model with a spline for ACD and an iris volume $\times$ ACD interaction (model B2 in Table~\ref{tab:specification}), other covariates held at their means. (\textbf{b}) Odds ratio of PACD per one standard deviation of iris volume when Model 2 is refitted within tertiles of ACD; bars are 95\% confidence intervals and the dashed line marks no effect.\label{fig:interaction}}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal Findings}
+
+In this community-based sample of 784 adults, iris volume measured by SS-ASOCT was independently associated with PACD after adjustment for sex, age, ACD, LT, AL and PD, but it added little to the identification of PACD. The AUC increased by about 0.002, with an upper confidence limit below 0.01; optimism-corrected and cross-validated estimates of the gain were 0.0014; calibration, Brier score and net benefit were essentially unchanged; and the result held when the outcome was restricted to PACS, when CCT and refraction were added, when the baseline was rebuilt around ACV or supplemented by an AS-OCT angle parameter, and when severity was modelled ordinally. In exploratory analyses the association of IV with PACD was confined to eyes with intermediate ACD, and a model allowing this dependence discriminated slightly better (cross-validated gain 0.004). Taken together, the data show that IV carries real but limited information about angle-closure status once standard biometry is known.
+
+\subsection{Association Versus Incremental Value}
+
+The contrast between a statistically significant adjusted OR and a negligible gain in discrimination is expected when a new marker is added to a model that already contains a dominant predictor \cite{pepe2004limitations,cook2007use,pencina2008evaluating}. Here ACD alone achieved an AUC of 0.885, and the pre-specified biometric model reached 0.890; a marker with an OR of 1.3 per SD cannot re-rank many individuals across such a steep risk gradient \cite{pepe2004limitations}. The reclassification metrics illustrate the point rather than contradict it: the continuous NRI was nominally positive, but it was driven by small downward shifts among open-angle participants, and the IDI was below 0.005. Continuous NRI is known to favour new markers even when they are uninformative or when the added model is miscalibrated \cite{kerr2014net,hilden2014note,pepe2015net}, which is why we relied on validated discrimination, calibration and net benefit for inference \cite{steyerberg2010assessing,vickers2016net}. We also avoided the paired DeLong test as the primary criterion because its null distribution is not normal for nested models fitted to the same data \cite{demler2012misuse}; the likelihood-ratio test addresses association, while the bootstrap and cross-validation address the size of the discrimination gain.
+
+The choice of baseline matters for any incremental-value claim \cite{steyerberg2014towards}. Our baseline was chosen to represent what is available from routine optical biometry, so that the comparison answers a practical question: does the additional imaging and segmentation needed to obtain IV add anything to parameters that are already measured? The answer was consistent across baselines. When ACD and LT were replaced by ACV, IV was no longer associated with PACD; when an AS-OCT angle parameter (AOD750, TISA750 or TIA750) was added to the biometric model, IV was no longer associated with PACD. IV is therefore unlikely to add information to models built from AS-OCT angle metrics either.
+
+\subsection{Relation to Previous Iris Studies}
+
+Earlier AS-OCT studies related narrow angles and angle closure to a thicker and more convex iris with a larger cross-sectional area \cite{wang2010quantitative,wang2011increased} and to a smaller loss of iris area or volume during pupil dilation \cite{quigley2009iris,aptel2010optical,zhang2016dynamic}; both iris thickness and the loss of volume on dilation vary with iris surface features such as crypts \cite{sidhartha2014assessment,chua2016iris}. Evidence on static iris volume is sparser. Baseline volume did not differ between angle-closure and open-angle eyes in two imaging studies \cite{aptel2010optical,mak2013imaging}, although a larger volume was an independent determinant of a narrower angle once anterior chamber volume and pupil diameter were considered \cite{mak2013imaging}. Our findings follow the same pattern. Unadjusted IV was slightly smaller in eyes with PACD, in keeping with their shorter axial length, with which iris volume is positively associated \cite{mak2013imaging}, whereas the adjusted association was positive. This sign reversal after adjustment for anterior segment dimensions is a conditional association, not evidence of mechanism: it means that, for a given anterior chamber size, a larger iris is more often found in eyes with angle closure. A single static measurement under one lighting condition captures only part of the iris behaviour that dynamic studies have implicated \cite{quigley2009iris,zhang2016dynamic,soh2021iris}, which may partly explain the modest information content of IV in our data.
+
+\subsection{An Anterior-Chamber-Depth-Dependent Effect of Iris Volume?}
+
+The exploratory analyses suggest that the relevance of IV varies with ACD. In eyes with a shallow chamber (ACD below about 2.2 mm), angle closure was common and IV was unrelated to it, consistent with a mechanism dominated by the lens and pupillary block \cite{nongpiur2011lens,quigley2009jackson}. In eyes with intermediate ACD, in which roughly one in six had angle closure, a larger iris nearly doubled the odds of closure per SD, compatible with iris crowding acting as a determinant in anatomically borderline eyes \cite{soh2021iris,nongpiur2011mechanistic}. In deep chambers angle closure was rare and the estimate was too imprecise to interpret. This pattern is biologically plausible and was robust to modelling ACD non-linearly, but it was not pre-specified, the interaction rests on 43 events in the informative stratum, and the improvement in cross-validated discrimination was small. It should be regarded as a hypothesis for external validation rather than a basis for clinical use.
+
+\subsection{Clinical Implications}
+
+The study addresses diagnostic discrimination in a cross-sectional setting, not prognosis: predictors and angle status were assessed at the same visit, so the results inform the identification of existing angle closure rather than the prediction of future closure. Within that scope, the findings do not support routine measurement of IV for identifying eyes with PACD when standard biometric parameters are available. Biometry-based models already discriminate well, and AS-OCT angle parameters discriminate better still; in both settings IV adds little. Where SS-ASOCT is performed, IV may retain value for mechanistic research and for dynamic studies of iris behaviour, and the depth-dependent association merits investigation in eyes of intermediate anatomy.
+
+\subsection{Strengths and Limitations}
+
+Strengths include a community-based sample with one eye per participant, gonioscopic reference standard, a pre-specified baseline model, an events-per-parameter ratio above 30 and a sample size exceeding formal minimum requirements \cite{riley2020calculating}, and an evaluation that combined association testing with validated discrimination, calibration, reclassification and net benefit, in line with current reporting guidance \cite{collins2024tripod}. The analyses were reproduced in two independent software implementations, and the code and de-identified data are available.
+
+Several limitations should be noted. First, the design is cross-sectional and single-cohort; external validation in other populations and settings is required, and longitudinal data would be needed to address prediction of incident closure. Second, participants were of a single ethnicity and predominantly aged 50 years or older, and the number of eyes with PAC or PACG was small, limiting inference about advanced disease. Third, IV was measured once, under a single lighting condition, without a formal assessment of measurement repeatability or of dynamic changes with pupil size. Fourth, a small number of records were excluded for data-quality reasons before analysis, and 12 participants had missing biometric values; complete-case analysis was used because the proportion of missing data was small (1.5\%). Fifth, the interaction analyses were exploratory. Sixth, because the study eye was the eye with the more advanced diagnosis, the proportion with PACD (27.9\%) describes participants' worse eyes and is higher than an eye-level prevalence would be; net benefit depends on prevalence, so the decision curves apply to this setting and should be re-estimated before being transported to populations with a different prevalence or a different eye-selection rule. Finally, ACD and LT were obtained from optical biometry rather than from the SS-ASOCT scan, so the comparison reflects the combination of instruments used in this study.
+
+\section{Conclusions}
+
+Iris volume measured by SS-ASOCT was independently associated with primary angle closure disease but added little to its identification beyond standard ocular biometry: the gain in discrimination was about 0.002 in AUC with an upper confidence limit below 0.01, calibration and net benefit were unchanged, and the conclusion was robust to sensitivity analyses and alternative baseline models. An exploratory analysis indicated that the association of iris volume with angle closure is concentrated in eyes with intermediate anterior chamber depth, a hypothesis that requires external validation. In the identification of angle closure, iris volume should be regarded as a marker of limited incremental value rather than as a routine component of biometric risk assessment.
+
+\vspace{6pt}
+
+\supplementary{The following supporting information can be downloaded at \highlighting{[URL/DOI]}: Figure S1, bootstrap distribution of $\Delta$AUC; Figure S2, spline versus linear relation between anterior chamber depth and the log-odds of PACD; Table S1, means and standard deviations used for standardisation; Table S2, separate cumulative logit models; STROBE and TRIPOD+AI checklists; analysis code (Python pipeline and MATLAB cross-check) and data dictionary.}
+
+\authorcontributions{\highlighting{[Proposal, to be confirmed by all authors:]} Conceptualization, M.C. and Y.W.; methodology, M.C.; software, M.C.; validation, M.C. and Y.W.; formal analysis, M.C.; investigation, Y.W. and S.L.; resources, S.L.; data curation, Y.W.; writing---original draft preparation, M.C.; writing---review and editing, Y.W., S.L. and Q.R.; visualization, M.C.; supervision, S.L. and Q.R.; project administration, S.L.; funding acquisition, \highlighting{[initials]}. All authors have read and agreed to the published version of the manuscript.}
+
+\funding{\highlighting{This research was funded by [funder name], grant number [number] / This research received no external funding.}}
+
+\institutionalreview{The study was conducted in accordance with the Declaration of Helsinki, and approved by the \highlighting{[Ethics Committee of Beijing Tongren Hospital, Capital Medical University]} (protocol code \highlighting{[XXX]}, date of approval \highlighting{[date]}).}
+
+\informedconsent{\highlighting{Written informed consent was obtained from all participants involved in the study. [If applicable instead: Patient consent was waived by the ethics committee because the analysis used de-identified data collected during routine community screening.]}}
+
+\dataavailability{The de-identified participant-level analysis dataset (variables listed in the accompanying data dictionary) and the complete analysis code will be deposited at \highlighting{[repository and DOI]} upon approval by the ethics committee; until then they are available from the corresponding authors on reasonable request.}
+
+\acknowledgments{The authors thank all participants and the clinical staff who contributed to data collection. Generative artificial intelligence (Claude, Anthropic) was used to assist in drafting analysis code and text, as described in Section 2.6; the authors reviewed and verified all content and take full responsibility for it.}
+
+\conflictsofinterest{The authors declare no conflicts of interest.}
+
+\reftitle{References}
+\bibliography{references}
+
+\end{document}

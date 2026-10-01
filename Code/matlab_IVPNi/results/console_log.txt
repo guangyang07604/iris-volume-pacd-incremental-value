@@ -1,0 +1,177 @@
+Run started: 30-Sep-2026 23:17:55
+
+=== STEP 0: Loading data and checking CONFIG ===
+Loaded 804 rows, 23 columns from: Data/deidentified/pacd_iv_analysis_dataset.csv
+
+Excluded 8 rows for data-quality reasons; 796 rows remain.
+
+Column names found in this file:
+    {'subject_id'             }
+    {'eye'                    }
+    {'sex'                    }
+    {'age_years'              }
+    {'group3'                 }
+    {'diagnosis4'             }
+    {'PACD'                   }
+    {'IV_mm3'                 }
+    {'ACV_mm3'                }
+    {'PD_mm'                  }
+    {'AOD750_mm'              }
+    {'TISA750_mm2'            }
+    {'TIA750_deg'             }
+    {'AD_mm'                  }
+    {'LT_mm'                  }
+    {'AL_mm'                  }
+    {'PD_biometer_mm'         }
+    {'CCT_um'                 }
+    {'IOP_mmHg'               }
+    {'SE_D'                   }
+    {'cataract_flag'          }
+    {'fellow_eye_pseudophakic'}
+    {'data_quality_exclusion' }
+
+
+Unique values found in diagnosis column "group3":
+     1
+     2
+     3
+
+
+Unique values found in sex column "sex":
+    "female"
+    "male"
+
+
+CONFIG looks complete. Proceeding with analysis.
+
+=== STEP 1: Deriving outcome variables and cleaning data ===
+Total rows loaded:        796
+Excluded (missing data):  12
+Analysis sample size:     784
+Outcome distribution: PACD=0 (NPACS) n=565, PACD=1 (PACS+PAC/PACG) n=219
+  of which PACS n=198, PAC/PACG n=21
+
+=== STEP 2: Standardizing continuous predictors (z-scores) ===
+  IV: mean=35.018, SD=4.231
+  AD: mean=2.336, SD=0.339
+  LT: mean=4.712, SD=0.327
+  AL: mean=22.914, SD=0.871
+  PD: mean=5.033, SD=0.828
+  Age: mean=66.017, SD=6.763
+
+=== STEP 3: Baseline characteristics (Table 1) ===
+    Variable         Group0              Group1          P_value             Test       
+    ________    ________________    ________________    __________    __________________
+
+    {'IV' }     {'35.31 (4.21)'}    {'34.27 (4.19)'}     0.0021933    {["Welch t-test"]}
+    {'AD' }     {'2.46 (0.29)' }    {'2.03 (0.25)' }    5.2793e-69    {["Welch t-test"]}
+    {'LT' }     {'4.64 (0.31)' }    {'4.91 (0.30)' }    4.6476e-26    {["Welch t-test"]}
+    {'AL' }     {'23.08 (0.85)'}    {'22.48 (0.75)'}    1.4053e-20    {["Welch t-test"]}
+    {'PD' }     {'5.14 (0.82)' }    {'4.75 (0.79)' }    1.2379e-09    {["Welch t-test"]}
+    {'Age'}     {'65.58 (6.89)'}    {'67.15 (6.29)'}     0.0024621    {["Welch t-test"]}
+    {'Sex'}     {'183 (32.4%)' }    {'52 (23.7%)'  }       0.01776    {'Chi-square'    }
+
+
+=== STEP 4: Fitting baseline (Model 1) and augmented (Model 2) models ===
+
+--- Model 1 (baseline) ---
+                   Estimate       SE        tStat        pValue  
+                   _________    _______    ________    __________
+
+    (Intercept)      -1.7286    0.15835     -10.916    9.6302e-28
+    Sex             0.092465    0.25293     0.36558       0.71468
+    AD_z             -1.8473     0.1876     -9.8474     7.032e-23
+    LT_z             0.30587    0.12945      2.3629      0.018131
+    AL_z            -0.26069    0.13247     -1.9678      0.049085
+    PD_z            -0.30853    0.11506     -2.6815     0.0073294
+    Age_z          -0.017952     0.1206    -0.14885       0.88167
+
+
+--- Model 2 (baseline + IV) ---
+                   Estimate      SE        tStat        pValue  
+                   ________    _______    ________    __________
+
+    (Intercept)     -1.7499    0.16037     -10.911    1.0181e-27
+    Sex            0.073804     0.2538     0.29079       0.77121
+    IV_z            0.26165     0.1232      2.1238      0.033687
+    AD_z            -1.9234    0.19378     -9.9252    3.2342e-23
+    LT_z            0.26601    0.13091       2.032       0.04215
+    AL_z           -0.37816    0.14522     -2.6041     0.0092111
+    PD_z           -0.25503    0.11818     -2.1581      0.030923
+    Age_z          0.010132    0.12179    0.083196        0.9337
+
+
+=== STEP 5: DeLong test comparing Model 1 vs Model 2 AUC ===
+AUC Model 1 (baseline)     = 0.8904  (perfcurve cross-check: 0.8904)
+AUC Model 2 (baseline+IV)  = 0.8927  (perfcurve cross-check: 0.8927)
+Delta AUC (Model2 - Model1) = 0.0023
+DeLong Z = 1.125, p = 0.2604
+95% CI (normal approx) for delta-AUC: [-0.0017, 0.0062]
+
+=== STEP 6: Bootstrap internal validation of delta-AUC (1000 resamples) ===
+Apparent delta-AUC:            0.0023
+Percentile bootstrap 95% CI:   [-0.0001, 0.0091]
+Mean bootstrap optimism:       0.0009
+Optimism-corrected delta-AUC:  0.0014
+
+=== STEP 7: NRI and IDI with bootstrap 95% CI ===
+Continuous NRI: 0.2635, 95% CI [0.0298, 0.4811]
+  Events    component (up-down among cases):    0.0776
+  Nonevents component (down-up among controls): 0.1858
+IDI: 0.00469, 95% CI [-0.00000, 0.01898]
+
+=== STEP 8: Sensitivity analysis excluding PAC/PACG (NPACS vs PACS only) ===
+Sensitivity sample: n=763 (NPACS=565, PACS=198)
+Sensitivity AUC Model 1: 0.8890, Model 2: 0.8918, delta-AUC: 0.0028
+Sensitivity DeLong Z=1.244, p=0.2136
+
+=== STEP 9: Proportional-odds ordinal regression (NPACS<PACS<PAC/PACG) ===
+
+--- ordinal_regression_group3: sign calibration ---
+  Anchor variable: AD_z (expected: higher AD_z -> LOWER severity)
+  Raw mnrfit slope for AD_z: 1.8314
+  Candidate OR (exp(-beta)) for AD_z: 0.1602
+  --> OR = exp(-beta) by the documented mnrfit parameterisation (fixed; no data-driven flipping).
+  All reported OR below are oriented so OR>1 = higher odds of MORE SEVERE category.
+
+    Predictor      Beta         OR       CI_lower    CI_upper      SE          Z           P    
+    _________    _________    _______    ________    ________    _______    ________    ________
+
+    {'IV_z' }       0.2126     1.2369    0.98503      1.5532     0.11617      1.8302    0.067225
+    {'AD_z' }      -1.8314     0.1602    0.11365     0.22581     0.17516     -10.456           0
+    {'LT_z' }      0.25608     1.2919     1.0183      1.6389     0.12141      2.1092    0.034928
+    {'AL_z' }     -0.31417     0.7304    0.56134     0.95038     0.13432     -2.3389    0.019339
+    {'PD_z' }     -0.28482    0.75215    0.60501     0.93506     0.11106     -2.5645    0.010331
+    {'Age_z'}     0.070669     1.0732     0.8574      1.3434     0.11455     0.61691      0.5373
+    {'Sex'  }    -0.085433    0.91811     0.5733      1.4703     0.24027    -0.35558     0.72216
+
+
+=== STEP 10: Generating figures ===
+Figures saved to the results/ folder
+
+=== STEP 11: Writing consolidated summary table ===
+                   Summary_Item                   Summary_Value
+    __________________________________________    _____________
+
+    {'N analyzed'                            }             784 
+    {'N excluded (missing data)'             }              12 
+    {'AUC Model 1 (baseline)'                }         0.89042 
+    {'AUC Model 2 (+IV)'                     }          0.8927 
+    {'Delta AUC (apparent)'                  }       0.0022791 
+    {'DeLong Z'                              }          1.1255 
+    {'DeLong p-value'                        }         0.26038 
+    {'Bootstrap 95% CI delta-AUC lower'      }     -0.00010758 
+    {'Bootstrap 95% CI delta-AUC upper'      }       0.0091293 
+    {'Optimism-corrected delta-AUC'          }       0.0014074 
+    {'NRI (continuous)'                      }         0.26347 
+    {'NRI 95% CI lower'                      }        0.029769 
+    {'NRI 95% CI upper'                      }         0.48109 
+    {'IDI'                                   }       0.0046872 
+    {'IDI 95% CI lower'                      }     -1.3458e-06 
+    {'IDI 95% CI upper'                      }        0.018982 
+    {'Sensitivity (excl. PAC/PACG) delta-AUC'}         0.00278 
+    {'Sensitivity DeLong p-value'            }         0.21356 
+
+
+=== DONE. All results saved to the results/ folder ===
+Run finished: 30-Sep-2026 23:18:41

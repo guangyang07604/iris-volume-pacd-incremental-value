@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}\usepackage{graphicx,booktabs,amsmath}\usepackage[T1]{fontenc}\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{caption}\captionsetup{font=small,labelfont=bf}
+\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\thetable}{S\arabic{table}}
+\begin{document}
+\begin{center}{\Large\bfseries Supplementary Materials}\\[6pt]
+{\large Limited Incremental Value of Iris Volume for Discriminating Primary Angle Closure Disease Beyond Standard Ocular Biometry: A Community-Based Cross-Sectional Study}\\[4pt]
+Mufeng Chen, Yi Wang, Shuning Li, Quansheng Ren\end{center}
+\vspace{6pt}
+\noindent Contents: Figure S1 (bootstrap distribution of $\Delta$AUC), Figure S2 (functional form of anterior chamber depth), Table S1 (standardisation constants), Table S2 (separate cumulative logit models). Analysis code (Python pipeline with MATLAB cross-check), the de-identified analysis dataset with its data dictionary, and the STROBE and TRIPOD+AI checklists are provided as separate files.
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.6\textwidth]{../figures/figS1_bootstrap_delta_auc.pdf}
+\caption{Distribution of the apparent change in AUC (Model 2 minus Model 1) across 1000 bootstrap resamples in which both models were refitted. Dotted lines mark the 2.5th and 97.5th percentiles ($-$0.0001 and 0.0091); the dashed line marks zero.}\end{figure}
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.6\textwidth]{../figures/figS2_AD_spline.pdf}
+\caption{Log-odds of PACD as a function of anterior chamber depth in the model containing iris volume, with anterior chamber depth modelled by a natural cubic spline (4 degrees of freedom) or linearly; other covariates held at their means. Likelihood-ratio test for non-linearity: $\chi^2 = 23.6$, 2 df, $p < 0.001$.}\end{figure}
+
+\begin{table}[htbp]\centering\caption{Means and standard deviations of the analysis sample (n = 784) used to standardise continuous predictors.}
+\begin{tabular}{lcc}\toprule Variable & Mean & SD \\ \midrule
+Iris volume (mm$^3$) & 35.02 & 4.231 \\
+Anterior chamber depth (mm) & 2.34 & 0.339 \\
+Lens thickness (mm) & 4.71 & 0.327 \\
+Axial length (mm) & 22.91 & 0.871 \\
+Pupil diameter (mm) & 5.03 & 0.828 \\
+Age (years) & 66.02 & 6.763 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[htbp]\centering\caption{Separate cumulative logit models for the three-level severity outcome (coefficients per standard deviation; sex coded male = 1). Model A contrasts PACS or worse with open angle; Model B contrasts PAC/PACG with the rest. Under the proportional-odds assumption the two coefficients of each predictor are equal; the likelihood-ratio test against a multinomial model did not reject the assumption ($\chi^2 = 6.33$, 7 df, $p = 0.50$). Model B is based on 21 events.}
+\begin{tabular}{lcccc}\toprule Predictor & Model A $\beta$ & $p$ & Model B $\beta$ & $p$ \\ \midrule
+Iris volume & +0.262 & 0.034 & -0.186 & 0.524 \\
+Anterior chamber depth & -1.923 & 0.000 & -0.962 & 0.006 \\
+Lens thickness & +0.266 & 0.042 & +0.265 & 0.321 \\
+Axial length & -0.378 & 0.009 & -0.120 & 0.705 \\
+Pupil diameter & -0.255 & 0.031 & -0.423 & 0.109 \\
+Age & +0.010 & 0.934 & +0.603 & 0.030 \\
+Sex (male vs.\ female) & +0.074 & 0.771 & -0.816 & 0.227 \\
+\bottomrule\end{tabular}\end{table}
+\end{document}
