@@ -46,4 +46,4 @@ The MATLAB cross-check is run with `main_analysis` from `Code/matlab_IVPNi/` (St
 * Clinical metadata placeholders in the manuscript (see `Review/给王大夫的确认清单.md`).
 * STROBE and TRIPOD+AI checklists; cover letter; public deposit of code and de-identified data (DOI).
 
-Integrity checksums of the key files are in `MANIFEST.sha256`.
+Integrity checksums (SHA-256 fingerprints) of the key data, code and manuscript source files are in `MANIFEST.sha256`; run `shasum -a 256 -c MANIFEST.sha256` to check that none of them has changed. Compiled PDFs are not listed because their bytes change with every rebuild.
