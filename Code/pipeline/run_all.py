@@ -7,7 +7,7 @@ Unified, reproducible analysis pipeline for:
 Input : ../../Data/deidentified/pacd_iv_analysis_dataset.csv  (one row per participant)
 Output: ./output/*.csv, ./output/results.json, ./output/results_summary.md, ./output/figures/*
 Run   : python3 run_all.py            (from Code/pipeline)
-Requirements: see requirements.txt (Python >= 3.10, numpy, pandas, scipy, statsmodels, scikit-learn, patsy, matplotlib)
+Requirements: see requirements.txt (exact versions; Python 3.11 to 3.14)
 """
 import os, json, warnings, sys, time
 warnings.filterwarnings("ignore")
@@ -297,14 +297,41 @@ ordtab = pd.DataFrame({"term": Xo.columns, "beta": [om.params[c] for c in Xo.col
                        "OR_low": [np.exp(ci.loc[c, 0]) for c in Xo.columns], "OR_high": [np.exp(ci.loc[c, 1]) for c in Xo.columns],
                        "p": [om.pvalues[c] for c in Xo.columns]})
 ordtab.to_csv(os.path.join(OUT, "table4_ordinal.csv"), index=False)
-mn = sm.MNLogit(D["group3"].astype(int), sm.add_constant(Xo)).fit(disp=0, maxiter=1000)
-ORD_CONV = dict(proportional_odds=bool(om.mle_retvals.get("converged", True)), multinomial=bool(mn.mle_retvals.get("converged", True)))
-lr_po = 2 * (mn.llf - om.llf)
+# proportional-odds assumption: (a) Brant (1990) Wald test built from the separate binary logits (Y >= 2 and Y >= 3), covariance
+# between the two fits as in Brant's eq. (3); (b) approximate LRT against the cumulative logit model with category-specific
+# coefficients (Peterson & Harrell 1990), fitted by maximum likelihood from the proportional-odds solution. The multinomial logit is
+# not nested in the proportional-odds model, so it is not used for this test.
+from scipy import optimize
+from scipy.special import expit
 D["ge2"], D["ge3"] = (D.group3 >= 2).astype(int), (D.group3 >= 3).astype(int)
 c2, c3 = fit("ge2 ~ " + " + ".join(Xo.columns), D), fit("ge3 ~ " + " + ".join(Xo.columns), D)
-R["ordinal"] = dict(table=ordtab.to_dict(orient="records"), PO_test=dict(chi2=float(lr_po), df=int(Xo.shape[1]), p=float(stats.chi2.sf(lr_po, Xo.shape[1]))),
+po_k = Xo.shape[1]; po_Xc = sm.add_constant(Xo).values; po_pi2, po_pi3 = c2.predict(D).values, c3.predict(D).values
+def po_XWX(w): return po_Xc.T @ (po_Xc * w[:, None])
+po_V22, po_V33 = np.linalg.inv(po_XWX(po_pi2 * (1 - po_pi2))), np.linalg.inv(po_XWX(po_pi3 * (1 - po_pi3))); po_V23 = po_V22 @ po_XWX(po_pi3 - po_pi2 * po_pi3) @ po_V33
+po_keep = np.r_[np.arange(1, po_k + 1), np.arange(po_k + 2, 2 * po_k + 2)]                  # drop the two intercepts
+po_Vb = np.block([[po_V22, po_V23], [po_V23.T, po_V33]])[np.ix_(po_keep, po_keep)]; po_b = np.r_[c2.params.values[1:], c3.params.values[1:]]
+po_D = np.hstack([np.eye(po_k), -np.eye(po_k)]); po_d = po_D @ po_b; po_brant = float(po_d @ np.linalg.solve(po_D @ po_Vb @ po_D.T, po_d))
+po_brant_var = {c: dict(chi2=float((po_D[j] @ po_b) ** 2 / (po_D[j] @ po_Vb @ po_D[j])), p=float(stats.chi2.sf((po_D[j] @ po_b) ** 2 / (po_D[j] @ po_Vb @ po_D[j]), 1))) for j, c in enumerate(Xo.columns)}
+po_y = D["group3"].astype(int).values; po_X = Xo.values; po_thr = om.model.transform_threshold_params(om.params.values)
+def po_llf(th, free):
+    a1, a2, b1 = th[0], th[1], th[2:2 + po_k]; b2 = th[2 + po_k:2 + 2 * po_k] if free else b1
+    F1, F2 = expit(a1 - po_X @ b1), expit(a2 - po_X @ b2)
+    p = np.where(po_y == 1, F1, np.where(po_y == 2, F2 - F1, 1 - F2))
+    return -np.inf if np.any(p <= 0) else float(np.sum(np.log(p)))
+po_th0 = np.r_[po_thr[1], po_thr[2], om.params.values[:po_k]]
+assert abs(po_llf(po_th0, False) - om.llf) < 1e-8                                            # own likelihood reproduces the statsmodels PO fit
+po_nll = lambda th: 1e10 if not np.isfinite(po_llf(th, True)) else -po_llf(th, True)
+po_res = optimize.minimize(po_nll, np.r_[po_th0, om.params.values[:po_k]], method="BFGS", options=dict(gtol=1e-8, maxiter=10000))
+po_res = optimize.minimize(po_nll, po_res.x, method="Nelder-Mead", options=dict(maxiter=200000, maxfev=200000, xatol=1e-10, fatol=1e-12))
+po_gmax = float(np.abs(optimize.approx_fprime(po_res.x, po_nll, 1e-6)).max()); po_llf_cs = -float(po_res.fun); lr_po = 2 * (po_llf_cs - om.llf)
+po_min_mid = float((expit(po_res.x[1] - po_X @ po_res.x[2 + po_k:]) - expit(po_res.x[0] - po_X @ po_res.x[2:2 + po_k])).min())
+ORD_CONV = dict(proportional_odds=bool(om.mle_retvals.get("converged", True)), category_specific_cumulative=bool(po_res.success and po_gmax < 1e-3))
+R["ordinal"] = dict(table=ordtab.to_dict(orient="records"),
+                    PO_test_brant=dict(chi2=po_brant, df=int(po_k), p=float(stats.chi2.sf(po_brant, po_k)), per_variable=po_brant_var),
+                    PO_test_LRT=dict(chi2=float(lr_po), df=int(po_k), p=float(stats.chi2.sf(lr_po, po_k)), llf_PO=float(om.llf), llf_category_specific=po_llf_cs,
+                                     min_fitted_middle_probability=po_min_mid, gradient_max_abs=po_gmax),
                     separate_logits={c: dict(beta_ge2=float(c2.params[c]), p_ge2=float(c2.pvalues[c]), beta_ge3=float(c3.params[c]), p_ge3=float(c3.pvalues[c])) for c in Xo.columns})
-log(f"[9] ordinal IV OR={np.exp(om.params['IV_z']):.3f} p={om.pvalues['IV_z']:.3f}; PO test p={stats.chi2.sf(lr_po, Xo.shape[1]):.3f}")
+log(f"[9] ordinal IV OR={np.exp(om.params['IV_z']):.3f} p={om.pvalues['IV_z']:.3f}; PO assumption: Brant p={R['ordinal']['PO_test_brant']['p']:.3f}, approximate LRT p={R['ordinal']['PO_test_LRT']['p']:.3f}")
 
 # ------------------------------------------------------------------ 10. model specification: non-linearity and IV x AD interaction (post hoc)
 spec = {}
@@ -425,7 +452,7 @@ fig, ax = plt.subplots(figsize=(4.6, 3.4))
 adg = np.linspace(D.AD.quantile(0.01), D.AD.quantile(0.99), 100); G = pd.DataFrame({"AD_z": (adg - STD["AD"][0]) / STD["AD"][1]})
 for v in ["IV", "LT", "AL", "PD", "Age"]: G[v + "_z"] = 0.0
 G["Sex"] = D.Sex.mean(); Gl = G.copy()
-ax.plot(adg, lp_of(B1.predict(G).values), color=C2, lw=1.8, label="Natural cubic spline (4 df)"); ax.plot(adg, lp_of(M2.predict(Gl).values), color=C1, lw=1.4, ls="--", label="Linear")
+ax.plot(adg, lp_of(B1.predict(G).values), color=C2, lw=1.8, label="Natural cubic spline (3 df)"); ax.plot(adg, lp_of(M2.predict(Gl).values), color=C1, lw=1.4, ls="--", label="Linear")
 ax.set_xlabel("Anterior chamber depth (mm)"); ax.set_ylabel("Log-odds of PACD (other covariates at mean)"); ax.legend(frameon=False); save(fig, "figS2_AD_spline")
 
 # flow diagram (numbers before study-eye selection to be confirmed by the clinical team)
@@ -472,7 +499,7 @@ md = f"""# Key results for the manuscript (auto-generated by run_all.py)
 - DCA (apparent): max gain {R['dca']['apparent']['max_gain']:.4f} at {R['dca']['apparent']['at_threshold']:.2f}; mean 5–40% {R['dca']['apparent']['mean_gain_5_40']:.4f}
 - VIF: {', '.join(f'{k} {v:.2f}' for k, v in vif.items())}
 - Sensitivity: {json.dumps({k: {kk: (round(vv, 4) if isinstance(vv, float) else vv) for kk, vv in v.items()} for k, v in sens.items()}, indent=1)}
-- Ordinal PO model IV OR {np.exp(om.params['IV_z']):.3f} ({np.exp(ci.loc['IV_z', 0]):.3f}–{np.exp(ci.loc['IV_z', 1]):.3f}), p = {om.pvalues['IV_z']:.3f}; PO assumption LRT p = {R['ordinal']['PO_test']['p']:.3f}
+- Ordinal PO model IV OR {np.exp(om.params['IV_z']):.3f} ({np.exp(ci.loc['IV_z', 0]):.3f}–{np.exp(ci.loc['IV_z', 1]):.3f}), p = {om.pvalues['IV_z']:.3f}; PO assumption: Brant chi2 = {R['ordinal']['PO_test_brant']['chi2']:.2f}, p = {R['ordinal']['PO_test_brant']['p']:.3f}; approximate LRT vs category-specific cumulative logit chi2 = {R['ordinal']['PO_test_LRT']['chi2']:.2f}, p = {R['ordinal']['PO_test_LRT']['p']:.3f}
 - Non-linearity LRT (in Model 2): {', '.join(f'{k} p={v["p"]:.3f}' for k, v in spec.items())}
 - Specification models: {json.dumps(specmodels, indent=1)}
 - LRTs: {json.dumps(R['specification']['LRT'], indent=1)}

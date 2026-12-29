@@ -119,7 +119,7 @@
   "IV_p": 0.0918
  }
 }
-- Ordinal PO model IV OR 1.237 (0.984–1.555), p = 0.069; PO assumption LRT p = 0.502
+- Ordinal PO model IV OR 1.237 (0.984–1.555), p = 0.069; PO assumption: Brant chi2 = 17.70, p = 0.013; approximate LRT vs category-specific cumulative logit chi2 = 13.25, p = 0.066
 - Non-linearity LRT (in Model 2): IV p=0.340, AD p=0.000, LT p=0.535, AL p=0.903, PD p=0.560, Age p=0.908
 - Specification models: [
  {
@@ -241,5 +241,5 @@
   "p": 0.1441880478065329
  }
 ]
-- Convergence: {"named_fits_not_converged": 0, "formulas_not_converged": [], "bootstrap_refits_not_converged": 0, "bootstrap_refits_total": 2000, "proportional_odds": true, "multinomial": true}
+- Convergence: {"named_fits_not_converged": 0, "formulas_not_converged": [], "bootstrap_refits_not_converged": 0, "bootstrap_refits_total": 2000, "proportional_odds": true, "category_specific_cumulative": true}
 - Runtime: 24 s

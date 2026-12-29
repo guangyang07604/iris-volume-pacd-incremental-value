@@ -3,26 +3,20 @@ function result = ordinal_regression_group3(T, predictor_names, y3_name, anchor_
 % logit model for a 3-level ordinal disease-severity outcome, using
 % MATLAB's mnrfit(...,'model','ordinal','interactions','off').
 %
-% *** IMPORTANT: sign-convention self-check ***
+% *** Sign convention ***
 % MATLAB's mnrfit for ordinal models parameterizes the cumulative logit
 % as logit(P(Y<=j|X)) = alpha_j + X*beta (see "Multinomial Models for
-% Ordinal Responses", MathWorks documentation). This means a POSITIVE
-% beta for a predictor increases the odds of the LOWER (less severe)
-% cumulative categories -- which is the OPPOSITE of the usual
-% epidemiological convention where OR>1 should mean higher odds of
-% MORE severe disease. Rather than assume this sign convention from
-% memory (risk of a silent, hard-to-detect error), this function
-% CALIBRATES the sign empirically at runtime against a predictor whose
-% direction of effect is a well-established, extensively replicated
-% finding in the angle-closure glaucoma literature: a shallower anterior
-% chamber depth (lower AD) is consistently associated with HIGHER risk
-% of angle closure (e.g. Nolan WP et al., Foo LL et al., and replicated
-% in the source thesis's own Table 7 multivariable model). If the raw
-% mnrfit coefficient for the anchor variable does NOT already point in
-% the expected direction after exponentiation, the function flips the
-% sign for ALL coefficients before reporting, and prints a clear notice
-% explaining what it did. This makes the sign handling self-documenting
-% and auditable rather than a silent assumption.
+% Ordinal Responses", MathWorks documentation). A POSITIVE beta therefore
+% increases the odds of the LOWER (less severe) cumulative categories,
+% the opposite of the usual epidemiological convention in which OR>1
+% means higher odds of MORE severe disease. The odds ratio for a more
+% severe category is therefore reported as exp(-beta). This orientation
+% is fixed by the documented parameterisation and is never changed by
+% the data. As a consistency check, the function compares the direction
+% of the anchor variable (anterior chamber depth: a shallower chamber is
+% consistently associated with higher angle-closure risk) with the
+% expected direction and prints a WARNING if they disagree; signs are
+% never flipped.
 %
 % INPUTS
 %   T                     : data table
@@ -47,7 +41,7 @@ function result = ordinal_regression_group3(T, predictor_names, y3_name, anchor_
 %                            CI_lower, CI_upper, SE, z, p
 %                            (OR is already oriented so OR>1 = higher
 %                            odds of MORE SEVERE category)
-%   result.sign_flipped    : logical, true if the sign was flipped
+%   result.sign_flipped    : logical, always false (signs are never flipped; kept for backward compatibility)
 %   result.mnrfit_B, result.mnrfit_stats : raw mnrfit outputs, for audit
 
     p = numel(predictor_names);
@@ -95,7 +89,7 @@ function result = ordinal_regression_group3(T, predictor_names, y3_name, anchor_
     end
 
     OR = exp(beta_final);
-    % SE on the beta_final scale is the same magnitude (sign flip doesn't change SE)
+    % SE on the beta_final scale is the same magnitude (negating beta does not change SE)
     ci_lower = exp(beta_final - 1.96*se_slopes);
     ci_upper = exp(beta_final + 1.96*se_slopes);
     z = beta_final ./ se_slopes;

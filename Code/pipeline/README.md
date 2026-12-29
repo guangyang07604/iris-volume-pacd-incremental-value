@@ -1,7 +1,9 @@
 # Analysis pipeline (primary implementation)
 
-Reproduces every number, table and figure in the manuscript from the de-identified
+Produces the tables, figures and estimates used in the manuscript from the de-identified
 dataset `Data/deidentified/pacd_iv_analysis_dataset.csv` (see `DATA_DICTIONARY.md` there).
+The step-by-step reproduction guide, including the map from manuscript tables to output
+files, is in the `README.md` at the project root.
 
 ```bash
 cd Code/pipeline
@@ -9,7 +11,7 @@ python3 -m pip install -r requirements.txt
 python3 run_all.py
 ```
 
-Runtime is a few minutes on a laptop (1000 bootstrap resamples, repeated 10-fold cross-validation).
+Runtime is about 30 s on a laptop (1000 bootstrap resamples, repeated 10-fold cross-validation).
 All random processes use fixed seeds (`SEED = 2026`).
 
 ## Outputs (`output/`)
@@ -36,9 +38,9 @@ All random processes use fixed seeds (`SEED = 2026`).
 * Decision curve analysis on cross-validated predictions, thresholds 1–50%, clinically plausible range 5–40% highlighted.
 * Pre-analysis data-quality exclusions are read from the `data_quality_exclusion` column of the dataset (see the data dictionary).
 * Sensitivity analyses: exclusion of PAC/PACG (pre-specified); post hoc: addition of central corneal thickness and refraction, exclusion of eyes with axial length > 26 mm, alternative baselines (anterior chamber volume; AOD750, TISA750 or TIA750 added to the biometric model).
-* Proportional-odds ordinal regression with a likelihood-ratio test of the proportional-odds assumption.
+* Proportional-odds ordinal regression; the proportional-odds assumption is checked by the Brant test (Wald test built from the separate binary logits) and by an approximate likelihood-ratio test against a cumulative logit model with category-specific coefficients, fitted by maximum likelihood from the proportional-odds solution. `results.json` records both log-likelihoods, the largest gradient component at the optimum and the smallest fitted middle-category probability; a slightly negative value of the latter is the known boundary problem of the category-specific model and the reason the test is called approximate.
 * Model-specification checks (post hoc): natural cubic splines for each continuous predictor; interactions of iris volume with every other covariate; iris volume × anterior chamber depth interaction with ACD modelled by a spline; stratified estimates by ACD tertile.
 
 ## Cross-check
 
-`../matlab_IVPNi/main_analysis.m` (MATLAB R2025b, Statistics and Machine Learning Toolbox) is an independent implementation of Table 1, both logistic models, the DeLong test, bootstrap optimism correction, NRI/IDI, the sensitivity analysis excluding PAC/PACG and the ordinal regression; point estimates agree with this pipeline to the reported precision. `../python_replication/` is a LEGACY step-by-step script set from the first draft (it expects the raw, identifiable file and reflects the earlier n = 791 sample); it is kept only for audit and is not part of the release.
+`../matlab_IVPNi/main_analysis.m` (MATLAB R2025b, Statistics and Machine Learning Toolbox) is an independent implementation of Table 1, both logistic models, the DeLong test, bootstrap optimism correction, NRI/IDI, the sensitivity analysis excluding PAC/PACG and the ordinal regression; point estimates agree with this pipeline to the reported precision, while bootstrap limits and the ordinal standard errors differ slightly (see the root `README.md`). It does not cover cross-validation, calibration, decision curves, splines, interactions or the other sensitivity analyses.

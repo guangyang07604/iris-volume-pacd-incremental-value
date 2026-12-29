@@ -6,6 +6,10 @@ Data/keep_eye.xlsx
 Data/deidentified/*.csv
 
 # --- Internal working material: kept locally, not part of the research compendium ---
+References/
+manuscript/submission/
+README.pdf
+Code/pipeline/README.pdf
 Review/
 Log/
 Ref/
@@ -30,6 +34,7 @@ manuscript/supplementary/build/
 # --- OS / editor / Python ---
 .DS_Store
 *.code-workspace
+.venv/
 __pycache__/
 *.pyc
 *.pkl
