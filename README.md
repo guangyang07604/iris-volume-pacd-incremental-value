@@ -156,4 +156,4 @@ Only for holders of the raw file. Place `keep_eye.csv` in `Data/`, run `python C
 
 ## Licence and citation
 
-The code in this repository is released under the MIT Licence (see `LICENSE`). The manuscript text and figures are copyright of the authors; the published article will carry the journal's licence. A citation to the published article and the archived release (DOI) will be added here upon publication.
+The code in this repository is released under the MIT Licence (see `LICENSE`). The manuscript text and figures are copyright of the authors; the published article will carry the journal's licence. Releases are archived at Zenodo; the concept DOI https://doi.org/10.5281/zenodo.25762289 always resolves to the latest version (v1.0.0: https://doi.org/10.5281/zenodo.25762290). A citation to the published article will be added here upon publication.
