@@ -1,0 +1,14 @@
+{
+  "title": "Analysis code for: Limited Incremental Value of Iris Volume for Discriminating Primary Angle Closure Disease Beyond Standard Ocular Biometry",
+  "description": "<p>Python analysis pipeline, MATLAB cross-check, reproducibility materials (checksums, manuscript number check, STROBE and TRIPOD+AI checklists, data dictionary) and manuscript source for a community-based cross-sectional study of 784 participants assessing the incremental value of swept-source anterior segment OCT iris volume for primary angle closure disease beyond standard ocular biometry. The de-identified participant-level dataset is not included and will be deposited upon approval by the ethics committee.</p>",
+  "upload_type": "software",
+  "license": "mit",
+  "access_right": "open",
+  "creators": [
+    {"name": "Chen, Mufeng", "affiliation": "Department of Engineering Science, University of Oxford", "orcid": "0009-0003-7980-0253"},
+    {"name": "Wang, Yi", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"},
+    {"name": "Li, Shuning", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"},
+    {"name": "Ren, Quansheng", "affiliation": "School of Electronics, Peking University"}
+  ],
+  "keywords": ["primary angle closure", "iris volume", "anterior segment OCT", "incremental value", "prediction model", "ophthalmology", "reproducibility"]
+}
