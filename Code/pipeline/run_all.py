@@ -455,18 +455,16 @@ G["Sex"] = D.Sex.mean(); Gl = G.copy()
 ax.plot(adg, lp_of(B1.predict(G).values), color=C2, lw=1.8, label="Natural cubic spline (3 df)"); ax.plot(adg, lp_of(M2.predict(Gl).values), color=C1, lw=1.4, ls="--", label="Linear")
 ax.set_xlabel("Anterior chamber depth (mm)"); ax.set_ylabel("Log-odds of PACD (other covariates at mean)"); ax.legend(frameon=False); save(fig, "figS2_AD_spline")
 
-# flow diagram (numbers before study-eye selection to be confirmed by the clinical team)
-fig, ax = plt.subplots(figsize=(7.2, 6.4)); ax.axis("off"); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
+# flow diagram (starts at the 804 participants with one study eye each; counts before study-eye selection are not available)
+fig, ax = plt.subplots(figsize=(7.2, 4.4)); ax.axis("off"); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
 def box(xc, yc, text, w=0.92, h=0.11):
     ax.add_patch(plt.Rectangle((xc - w / 2, yc - h / 2), w, h, fill=False, lw=1)); ax.text(xc, yc, text, ha="center", va="center", fontsize=8.5, linespacing=1.4)
 fl = R["flow"]; qr = fl["quality_reasons"]
-box(0.5, 0.93, "Community participants with complete ophthalmic examination\n(slit lamp, IOP, gonioscopy, optical biometry, SS-ASOCT)\nn = [TBC] participants, [TBC] eyes", h=0.12)
-box(0.5, 0.765, "Eyes ineligible as study eye (pseudophakia, prior intraocular surgery,\nlaser peripheral iridotomy): n = [TBC] eyes", h=0.09)
-box(0.5, 0.615, f"One study eye per participant (more advanced diagnosis; right eye if equal)\nn = {fl['subjects_loaded']} participants / {fl['subjects_loaded']} eyes", h=0.09)
-box(0.5, 0.45, f"Excluded for data quality (n = {fl['excluded_quality']}):\nambiguous diagnosis {qr.get('ambiguous_diagnosis', 0)}; contradictory pseudophakia coding {qr.get('inconsistent_pseudophakia_coding', 0)};\nimplausible lens thickness {qr.get('implausible_lens_thickness', 0)}; IOP recorded as 0 mmHg {qr.get('implausible_IOP', 0)}", h=0.12)
-box(0.5, 0.29, f"Excluded for missing iris volume, anterior chamber depth,\nlens thickness or axial length: n = {fl['excluded_missing']}", h=0.09)
-box(0.5, 0.12, f"Analysed: n = {fl['analysed']} ({fl['study_eye_OD']} right eyes, {fl['study_eye_OS']} left eyes)\nopen angle (non-PACS) {fl['nonPACS']} | PACS {fl['PACS']} | PAC {fl['PAC']} | PACG {fl['PACG']}", h=0.10)
-for y0, y1 in [(0.87, 0.81), (0.72, 0.66), (0.57, 0.51), (0.39, 0.335), (0.245, 0.17)]:
+box(0.5, 0.87, f"Participants with one study eye each (the eye with the more advanced diagnosis;\nright eye when both eyes had the same grade): n = {fl['subjects_loaded']} participants / {fl['subjects_loaded']} eyes", h=0.13)
+box(0.5, 0.62, f"Excluded for data quality (n = {fl['excluded_quality']}):\nambiguous diagnosis {qr.get('ambiguous_diagnosis', 0)}; contradictory pseudophakia coding {qr.get('inconsistent_pseudophakia_coding', 0)};\nimplausible lens thickness {qr.get('implausible_lens_thickness', 0)}; IOP recorded as 0 mmHg {qr.get('implausible_IOP', 0)}", h=0.16)
+box(0.5, 0.39, f"Excluded for missing iris volume, anterior chamber depth,\nlens thickness or axial length: n = {fl['excluded_missing']}", h=0.12)
+box(0.5, 0.14, f"Analysed: n = {fl['analysed']} ({fl['study_eye_OD']} right eyes, {fl['study_eye_OS']} left eyes)\nopen angle (non-PACS) {fl['nonPACS']} | PACS {fl['PACS']} | PAC {fl['PAC']} | PACG {fl['PACG']}", h=0.14)
+for y0, y1 in [(0.80, 0.705), (0.535, 0.455), (0.325, 0.215)]:
     ax.annotate("", xy=(0.5, y1), xytext=(0.5, y0), arrowprops=dict(arrowstyle="->", lw=1))
 save(fig, "fig1_flow")
 log("[11] figures saved")
