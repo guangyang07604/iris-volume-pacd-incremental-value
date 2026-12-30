@@ -41,7 +41,7 @@ manuscript/
 
 ## Data availability
 
-The de-identified participant-level dataset (`Data/deidentified/pacd_iv_analysis_dataset.csv`) is **not** included in this repository. It will be deposited here upon approval by the ethics committee for data sharing; until then it is available from the corresponding authors on reasonable request. All variables are documented in `Data/deidentified/DATA_DICTIONARY.md`. The raw file containing identifiable information is never distributed; the analysis does not need it.
+The de-identified participant-level dataset (`Data/deidentified/pacd_iv_analysis_dataset.csv`) is **not** included in this repository. It will be deposited here upon approval by the ethics committee for data sharing; until then it is available from the corresponding author on reasonable request. All variables are documented in `Data/deidentified/DATA_DICTIONARY.md`. The raw file containing identifiable information is never distributed; the analysis does not need it.
 
 Without the dataset, `run_all.py` and `main_analysis.m` stop with a file-not-found error. Everything else (archived outputs, the number check against the archived `results.json`, manuscript compilation) works without it.
 
