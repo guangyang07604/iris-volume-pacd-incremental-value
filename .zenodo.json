@@ -7,8 +7,21 @@
   "creators": [
     {"name": "Chen, Mufeng", "affiliation": "Department of Engineering Science, University of Oxford", "orcid": "0009-0003-7980-0253"},
     {"name": "Wang, Yi", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"},
-    {"name": "Li, Shuning", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"},
-    {"name": "Ren, Quansheng", "affiliation": "School of Electronics, Peking University"}
+    {"name": "Li, Mengyang", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"},
+    {"name": "Xiang, Fei", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"},
+    {"name": "Li, Zhi", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"},
+    {"name": "Jiang, Na", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"},
+    {"name": "Li, Rui", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"},
+    {"name": "Wang, Sijian", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"},
+    {"name": "Wang, Zehua", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"},
+    {"name": "Li, Zuxiang", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"},
+    {"name": "Cao, Xi", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"},
+    {"name": "Pang, Ruiqi", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"},
+    {"name": "Zeng, Zhu", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"},
+    {"name": "Wang, Zhetong", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"},
+    {"name": "Song, Liqin", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"},
+    {"name": "Ren, Quansheng", "affiliation": "School of Electronics, Peking University"},
+    {"name": "Li, Shuning", "affiliation": "Beijing Tongren Eye Center, Beijing Tongren Hospital, Capital Medical University"}
   ],
   "keywords": ["primary angle closure", "iris volume", "anterior segment OCT", "incremental value", "prediction model", "ophthalmology", "reproducibility"]
 }

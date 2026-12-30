@@ -22,7 +22,7 @@ tex = r"""\documentclass[11pt,a4paper]{article}
 \begin{document}
 \begin{center}{\Large\bfseries Supplementary Materials}\\[6pt]
 {\large Limited Incremental Value of Iris Volume for Discriminating Primary Angle Closure Disease Beyond Standard Ocular Biometry: A Community-Based Cross-Sectional Study}\\[4pt]
-Mufeng Chen, Yi Wang, Shuning Li, Quansheng Ren\end{center}
+Mufeng Chen, Yi Wang, Mengyang Li, Fei Xiang, Zhi Li, Na Jiang, Rui Li, Sijian Wang, Zehua Wang, Zuxiang Li, Xi Cao, Ruiqi Pang, Zhu Zeng, Zhetong Wang, Liqin Song, Quansheng Ren, Shuning Li\end{center}
 \vspace{6pt}
 \noindent Contents: Figure S1 (bootstrap distribution of $\Delta$AUC), Figure S2 (functional form of anterior chamber depth), Table S1 (standardisation constants), Table S2 (separate cumulative logit models), Table S3 (regression coefficients of both models). Analysis code (Python pipeline with MATLAB cross-check), the data dictionary, and the STROBE and TRIPOD+AI checklists are provided as separate files; the de-identified analysis dataset is available as described in the Data Availability Statement of the main text.
 

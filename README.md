@@ -3,7 +3,7 @@
 Analysis code, reproducibility materials and manuscript source for:
 
 > **Limited Incremental Value of Iris Volume for Discriminating Primary Angle Closure Disease Beyond Standard Ocular Biometry: A Community-Based Cross-Sectional Study**
-> Mufeng Chen, Yi Wang, Shuning Li, Quansheng Ren. Manuscript in preparation (Bioengineering, MDPI).
+> Mufeng Chen, Yi Wang, Mengyang Li, Fei Xiang, Zhi Li, Na Jiang, Rui Li, Sijian Wang, Zehua Wang, Zuxiang Li, Xi Cao, Ruiqi Pang, Zhu Zeng, Zhetong Wang, Liqin Song, Quansheng Ren, Shuning Li. Manuscript in preparation (Bioengineering, MDPI).
 
 中文复现指南见 [README.zh-CN.md](README.zh-CN.md).
 
