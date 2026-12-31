@@ -37,7 +37,7 @@ The study evaluates the incremental value of one predictor in a diagnostic logis
 | 14 | Fairness | Not assessed | Sex and age are model covariates; no subgroup performance analysis |
 | 15 | Model output and thresholds | Sections 2.5, 3.6 | Predicted probability; decision thresholds 1–50% |
 | 16 | Differences between development and evaluation data | Not applicable | Internal validation only |
-| 17 | Ethical approval and consent | Section 2.1; Institutional Review Board and Informed Consent Statements | Protocol code TREC2022-KY022; written informed consent obtained from all participants |
+| 17 | Ethical approval and consent | Section 2.1; Institutional Review Board and Informed Consent Statements | Protocol code TREC2022-KY022, approved 21 April 2022; written informed consent obtained from all participants |
 | 18a | Funding | Funding statement | Pending |
 | 18b | Conflicts of interest | Conflicts of Interest statement | |
 | 18c | Protocol | Section 2.1 | No protocol published |

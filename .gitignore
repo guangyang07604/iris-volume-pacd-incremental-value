@@ -38,3 +38,6 @@ manuscript/supplementary/build/
 __pycache__/
 *.pyc
 *.pkl
+
+# author e-mail collection sheet (personal data, never publish)
+email_gathering.xlsx
